@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levin Pro — Perencana Keuangan Estetik | LevelUp GrowUp</title>
+    <meta name="description" content="Levin Pro by LevelUp GrowUp bareng Coach Levin bantu kamu atur Kartu & Rekening, Mutasi Saldo anti-double counting, batas budget kategori, dana darurat, dan tabungan impian.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFDF8',
+                            100: '#F7F9F2',
+                            200: '#EBF0E1',
+                        },
+                        sage: {
+                            50: '#F3F7EC',
+                            100: '#E6F0D8',
+                            200: '#CFE0B8',
+                            400: '#7B9B52',
+                            500: '#5C824A',
+                            600: '#4A773C',
+                            700: '#395C2E',
+                            900: '#1F3118',
+                        },
+                        gold: {
+                            100: '#FDF3D7',
+                            300: '#F4C95D',
+                            400: '#E5B84B',
+                            500: '#C8962E',
+                        }
+                    },
+                    boxShadow: {
+                        'cute': '0 16px 38px -10px rgba(47, 79, 36, 0.18)',
+                        'tactile': '0 6px 0px 0px #2F4F24',
+                        'tactile-gold': '0 6px 0px 0px #A6781E',
+                        'card-pop': '0 10px 30px -5px rgba(74, 119, 60, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: #FDFDF8;
+            color: #1F3118;
+        }
+        #fixed-promo-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+        .bg-matcha-mesh {
+            background-color: #FDFDF8;
+            background-image: 
+                radial-gradient(at 12% 14%, rgba(123, 155, 82, 0.18) 0px, transparent 50%),
+                radial-gradient(at 88% 12%, rgba(244, 201, 93, 0.20) 0px, transparent 48%),
+                radial-gradient(at 84% 85%, rgba(74, 119, 60, 0.14) 0px, transparent 50%);
+        }
+        .cute-dots {
+            background-image: radial-gradient(#7B9B52 1.3px, transparent 1.3px);
+            background-size: 24px 24px;
+        }
+        .pink-card-dots {
+            background-image: radial-gradient(rgba(190, 24, 93, 0.16) 1.2px, transparent 1.2px);
+            background-size: 14px 14px;
+        }
+        @keyframes squirrelFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .animate-squirrel {
+            animation: squirrelFloat 3.6s ease-in-out infinite;
+        }
+        @keyframes coinSpinGlow {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.06) rotate(3deg); }
+        }
+        .animate-coin {
+            animation: coinSpinGlow 2.8s ease-in-out infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .btn-tactile {
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-tactile:hover {
+            transform: translateY(-2px);
+        }
+        .btn-tactile:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px 0px #2F4F24;
+        }
+        .btn-tactile-gold:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px 0px #A6781E;
+        }
+        @keyframes toastBounceIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+            70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .toast-pop {
+            animation: toastBounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage-100 selection:text-sage-900 pt-[52px] sm:pt-[44px]">
+
+    <!-- 1. LOCKED STICKY TOP PROMO BAR ONLY (NO PRICE DISPLAYED HERE) -->
+    <div id="fixed-promo-header" class="bg-sage-600/95 backdrop-blur-md text-cream-50 px-3 py-2 text-center border-b border-sage-700/40 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-semibold">
+            <span class="inline-flex items-center gap-1 bg-gold-300 text-sage-900 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wide">
+                🌰 PROMO GELOMBANG 2 • 57% OFF
+            </span>
+            <span>• Penawaran spesial berakhir dalam:</span>
+            <span id="top-countdown" class="font-mono font-extrabold bg-sage-900/90 text-gold-300 px-2 py-0.5 rounded-lg tracking-wider border border-sage-400/30">
+                02:00:00
+            </span>
+        </div>
+    </div>
+
+    <!-- 2. COMPACT BRAND HEADER (IMMEDIATE PRODUCT RECOGNITION ON LOAD) -->
+    <header class="bg-cream-50/90 border-b border-sage-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <!-- Left: Coach Levin Squirrel Avatar + "Levin Pro" -->
+            <a href="#" class="flex items-center gap-2.5 group min-w-0">
+                <div data-levin-mascot-slot class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl border-2 border-gold-300 shadow-sm overflow-hidden bg-gradient-to-br from-[#F7E8C3] via-[#EFE8CF] to-[#C5DEC0] flex-shrink-0 group-hover:scale-105 transition-transform"></div>
+                <div class="flex flex-col min-w-0">
+                    <span class="font-extrabold text-sm sm:text-lg text-sage-900 leading-none flex items-center gap-1.5 truncate">
+                        <span>Levin</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-gold-300 text-sage-900 text-[10px] font-extrabold tracking-wide">Pro</span>
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] font-semibold text-sage-600 mt-0.5 truncate">by LevelUp GrowUp</span>
+                </div>
+            </a>
+
+            <!-- Center Smooth-Scroll Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-sage-700">
+                <a href="#fitur" class="hover:text-sage-900 transition-colors">7 Modul Aplikasi</a>
+                <a href="#simulator" class="hover:text-sage-900 transition-colors">Simulasi 50/30/20</a>
+                <a href="#testimoni" class="hover:text-sage-900 transition-colors">Kata Bestie</a>
+                <a href="#faq" class="hover:text-sage-900 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Right Cute Mascot Adoption Pill (No Price Mentioned) -->
+            <a href="#checkout-section" id="header-adopt-btn"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-sage-100 hover:bg-sage-600 text-sage-900 hover:text-white border border-sage-200 font-bold text-xs transition-colors flex-shrink-0 whitespace-nowrap">
+                <span>Adopsi Levin</span>
+                <span>🌰</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. CLEAN, SCANNABLE HERO SECTION (STRICT 3-STEP VISUAL HIERARCHY ABOVE THE FOLD) -->
+    <section class="relative pt-7 pb-14 sm:pt-14 sm:pb-24 bg-matcha-mesh overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-10 items-center">
+                
+                <!-- Left Copy (6 Cols): Clean 1-2-3 Reading Flow -->
+                <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left min-w-0">
+                    
+                    <!-- STEP 1: Single Compact Trust Pill -->
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-sage-200 shadow-xs text-[11px] sm:text-xs font-bold text-sage-800 mb-4 sm:mb-5">
+                        <span>⭐ 4.9/5 (1.200+ Pengguna)</span>
+                        <span class="text-sage-300">•</span>
+                        <span>🔒 Tanpa Iklan</span>
+                    </div>
+
+                    <!-- STEP 2: Punchy, Scannable Headline -->
+                    <h1 class="font-extrabold text-[1.95rem] sm:text-5xl lg:text-[3.15rem] text-sage-900 leading-[1.18] tracking-tight break-words max-w-xl">
+                        Atur Duit Lebih Tenang, Biar Gaji Nggak Cuma <span class="font-serif italic font-normal text-sage-600 text-[2.15rem] sm:text-[3.4rem] underline decoration-gold-300 decoration-4 underline-offset-4">Numpang Lewat</span> 🌰
+                    </h1>
+
+                    <!-- STEP 3: Short 2-3 Line Subheadline -->
+                    <p class="mt-4 sm:mt-5 text-sm sm:text-base text-sage-700 leading-relaxed max-w-lg font-medium">
+                        Catat pemasukan, atur limit budget, pantau tabungan impian & mutasi antar-rekening dalam satu web app gemash ditemani <strong>Coach Levin</strong>.
+                    </p>
+
+                    <!-- STEP 4: One Clear Primary CTA + Subtle Secondary Text Link -->
+                    <div class="mt-6 sm:mt-7 w-full sm:w-auto flex flex-col items-center lg:items-start gap-3">
+                        <a href="#fitur"
+                           class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm sm:text-base shadow-tactile">
+                            <span>Intip 7 Layar Aplikasinya</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gold-300"></i>
+                        </a>
+                        <a href="#checkout-section"
+                           class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-sage-700 hover:text-sage-900 underline decoration-sage-300 underline-offset-4 transition-colors py-1">
+                            <span>Langsung cek penawaran Gelombang 2</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Clean Interactive Stacked Pastel Bank Cards + Coach Levin Mascot (6 Cols) -->
+                <div class="lg:col-span-6 relative min-w-0 w-full">
+                    <div class="animate-coin hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-gold-100 border-2 border-gold-300 shadow-md text-xs font-extrabold text-sage-900 absolute -top-4 -left-3 z-20">
+                        <span>💳</span>
+                        <span>Ketuk Kartu untuk Ganti!</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border-2 border-sage-200 shadow-md text-xs font-extrabold text-sage-900 absolute -bottom-3 -right-2 z-20">
+                        <span>⇄</span>
+                        <span>Mutasi Saldo Anti-Double Count</span>
+                    </div>
+
+                    <!-- Main Interactive Wallet Showcase Card -->
+                    <div class="w-full rounded-[2rem] sm:rounded-[2.25rem] bg-white/95 border-4 border-sage-200 p-4 sm:p-5 shadow-cute relative space-y-3.5">
+                        
+                        <!-- Stacked Pastel Wallet Cards Preview -->
+                        <div class="p-3.5 sm:p-4 rounded-3xl bg-cream-100 border border-sage-200 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span id="hero-wallet-header" class="text-[11px] font-extrabold text-sage-900 uppercase tracking-wider block">KARTU & REKENINGMU</span>
+                                    <span id="hero-wallet-sub" class="text-[10px] font-semibold text-sage-600 block">Ketuk kartu di bawah untuk ganti</span>
+                                </div>
+                                <!-- Unobtrusive Compact Currency & Language Bar -->
+                                <div class="flex items-center gap-1.5 flex-shrink-0">
+                                    <select id="hero-curr-select" onchange="setAppCurrency(this.value)" aria-label="Pilih mata uang"
+                                            class="px-2 py-1 rounded-xl bg-white border border-sage-200 font-bold text-[11px] text-sage-900 focus:outline-none focus:border-sage-600 cursor-pointer">
+                                        <option value="IDR" selected>🇮🇩 IDR</option>
+                                        <option value="MYR">🇲🇾 MYR</option>
+                                        <option value="SGD">🇸🇬 SGD</option>
+                                        <option value="USD">🇺🇸 USD</option>
+                                        <option value="EUR">🇪🇺 EUR</option>
+                                        <option value="JPY">🇯🇵 JPY</option>
+                                        <option value="AUD">🇦🇺 AUD</option>
+                                        <option value="KRW">🇰🇷 KRW</option>
+                                    </select>
+                                    <div class="inline-flex rounded-xl bg-white p-0.5 border border-sage-200">
+                                        <button type="button" onclick="setAppLang('id')" id="lang-btn-id" class="px-2 py-0.5 rounded-lg bg-sage-600 text-white font-bold text-[10px] transition-all">ID</button>
+                                        <button type="button" onclick="setAppLang('en')" id="lang-btn-en" class="px-2 py-0.5 rounded-lg text-sage-800 hover:text-sage-900 font-bold text-[10px] transition-all">EN</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Combined Total Pill -->
+                            <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-sage-200/80 text-[11px]">
+                                <span id="hero-total-label" class="font-semibold text-sage-600">Total Semua Saldo:</span>
+                                <span id="hero-total-wallet-pill" class="font-extrabold text-sage-900">Rp 32.600.000</span>
+                            </div>
+
+                            <!-- 3 Interactive Stacked Pastel Cards -->
+                            <div class="space-y-0 pt-0.5">
+                                <!-- Top Stacked Card: Sage Green (Tabungan ATM 2) -->
+                                <button type="button" onclick="selectHeroWalletCard(0)" id="hero-wcard-0"
+                                        class="w-full text-left px-4 py-2.5 rounded-t-2xl bg-gradient-to-r from-[#CFE2C2] to-[#DCEAD2] border border-[#B9D1A8] flex items-center justify-between transition-all hover:brightness-98 cursor-pointer">
+                                    <span class="font-bold text-xs text-sage-900 flex items-center gap-2">
+                                        <span>💰</span>
+                                        <span>Tabungan (ATM 2)</span>
+                                    </span>
+                                    <span class="font-mono font-bold text-[11px] text-sage-700">•••• 9312</span>
+                                </button>
+
+                                <!-- Middle Stacked Card: Soft Pink Dotted (SeaBank / E-Wallet) -->
+                                <button type="button" onclick="selectHeroWalletCard(1)" id="hero-wcard-1"
+                                        class="w-full text-left px-4 py-2.5 -mt-1.5 rounded-t-2xl bg-[#F5DAE0] pink-card-dots border border-[#E7C2CB] flex items-center justify-between transition-all hover:brightness-98 cursor-pointer">
+                                    <span class="font-bold text-xs text-[#4A202A] flex items-center gap-2">
+                                        <span>📱</span>
+                                        <span>SeaBank / E-Wallet</span>
+                                    </span>
+                                    <span class="font-mono font-bold text-[11px] text-[#7D4352]">•••• 2585</span>
+                                </button>
+
+                                <!-- Front Active Card: Baby Blue (Rekening Utama) -->
+                                <div id="hero-wcard-active"
+                                     class="w-full -mt-1.5 p-4 rounded-2xl bg-gradient-to-br from-[#D8EAFA] via-[#CBE2F8] to-[#BBD8F4] border border-[#A5C9EC] shadow-md relative overflow-hidden space-y-3 transition-all">
+                                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/30 pointer-events-none"></div>
+                                    <div class="absolute right-8 -bottom-8 w-28 h-28 rounded-full bg-white/25 pointer-events-none"></div>
+
+                                    <div class="relative z-10 flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span id="active-card-icon" class="w-8 h-8 rounded-xl bg-white/85 flex items-center justify-center text-base shadow-xs flex-shrink-0">🏛️</span>
+                                            <span id="active-card-name" class="font-extrabold text-xs sm:text-sm text-[#172B42] truncate">Rekening Utama</span>
+                                        </div>
+                                        <span id="active-card-digits" class="font-mono font-bold text-xs text-[#345478] flex-shrink-0">•••• 7845</span>
+                                    </div>
+
+                                    <div class="relative z-10">
+                                        <span id="hero-active-balance-label" class="text-[10px] font-bold text-[#3C5C80] block">Saldo Aktif</span>
+                                        <span id="hero-balance-value" class="font-extrabold text-2xl sm:text-[1.7rem] text-[#13253B] tracking-tight block mt-0.5">
+                                            Rp 21.500.000
+                                        </span>
+                                    </div>
+
+                                    <div class="relative z-10 flex items-center justify-between pt-1">
+                                        <span class="text-[11px] font-extrabold text-[#264363] tracking-tight">bestielevin</span>
+                                        <span class="px-3 py-1 rounded-full bg-[#1C2B3D] text-white font-bold text-[10px] shadow-xs">
+                                            + Tambah Kartu
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coach Levin Mascot Speech Strip -->
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200 flex items-center gap-3">
+                            <div data-levin-mascot-slot class="w-11 h-11 rounded-xl border-2 border-gold-300 overflow-hidden flex-shrink-0 animate-squirrel"></div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-600 block">🌰 Coach Levin</span>
+                                <p id="hero-levin-speech" class="text-xs font-bold text-sage-900 leading-snug mt-0.5">
+                                    “Halo bestie! Aku <span class="text-sage-600 underline decoration-gold-300 decoration-2">Coach Levin</span>. Ketuk kartu di atas buat cek saldo ATM, SeaBank, atau E-Wallet tanpa ribet!”
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DEEPLY RELATABLE PAIN POINTS VS LEVIN PRO SOLUTIONS ('INI AKU BANGET!') -->
+    <section class="py-12 sm:py-20 bg-white border-y-2 border-sage-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs mb-2">
+                    🌱 Jujur-jujuran yuk...
+                </span>
+                <h2 class="font-extrabold text-2xl sm:text-4xl text-sage-900">
+                    Pernah ngerasain drama dompet kayak gini tiap bulan?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Sebelum Kenal Levin Pro (4 Deeply Relatable Everyday Pains) -->
+                <div class="p-5 sm:p-8 rounded-[2rem] bg-cream-100/90 border-2 border-cream-200 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">
+                        😵‍💫 Sebelum Kenal Levin Pro
+                    </div>
+                    <ul class="space-y-3.5 text-xs sm:text-sm font-semibold text-sage-900 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">💸</span>
+                            <span>Gaji baru masuk tanggal 25, tapi pertengahan bulan saldo udah menipis tanpa sadar habis ke mana (bocor halus kopi, ongkir, & checkout impulsif).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">💳</span>
+                            <span>Punya beberapa rekening & e-wallet, pas transfer antar-akun malah kecatat dobel jadi pengeluaran—bikin laporan makin pusing.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">🎯</span>
+                            <span>Niat nabung dana darurat atau wishlist impian selalu gagal karena sisa gaji keburu kepakai duluan sebelum disisihkan.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">📝</span>
+                            <span>Cuma dikira-kira di kepala atau catat seadanya di notes HP, akhirnya tiap akhir bulan selalu nanya <em>“duitku kemarin ke mana aja?”</em></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Setelah Bareng Levin Pro (4 Direct Matching Transformations) -->
+                <div class="p-5 sm:p-8 rounded-[2rem] bg-sage-50 border-2 border-sage-200 space-y-4 shadow-card-pop">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-600 text-white font-bold text-xs">
+                        ✨ Setelah Bareng Levin Pro
+                    </div>
+                    <ul class="space-y-3.5 text-xs sm:text-sm font-semibold text-sage-900 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">🍰</span>
+                            <span>Tahu persis <strong>jatah aman buat jajan & self-reward</strong> tanpa rasa bersalah, karena pos wajib dan tabungan udah terkunci rapi.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">⇄</span>
+                            <span>Semua saldo <strong>Bank, E-Wallet, & Cash tampil dalam satu layar</strong>, lengkap dengan fitur Pindah Saldo/Mutasi yang nggak ngacauin laporan.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">🌰</span>
+                            <span>Progres <strong>tabungan impian & dana darurat kelihatan nyata</strong> tiap hari ditemani Coach Levin—bikin nagih nyisihin duit.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-base flex-shrink-0">📊</span>
+                            <span>Cukup <strong>5 detik tiap habis transaksi</strong>, arus kas langsung kebaca otomatis (surplus atau defisit) dengan tampilan gemash tanpa iklan.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HORIZONTAL SWIPEABLE 7-FEATURE CAROUSEL (WITH READY-TO-PASTE IMG SLOTS) -->
+    <section id="fitur" class="py-14 sm:py-24 bg-cream-100 cute-dots overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5 mb-8 sm:mb-9">
+                <div class="max-w-xl">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs mb-2 border border-sage-200">
+                        📱 7 Modul Asli Aplikasi Levin Pro
+                    </span>
+                    <h2 class="font-extrabold text-2xl sm:text-4xl text-sage-900 leading-tight">
+                        Geser ke kanan buat intip isi layar aplikasinya 👉
+                    </h2>
+                    <p class="text-xs sm:text-base text-sage-700 font-medium mt-1.5">
+                        Semua modul tertata rapi dalam satu web app ringan—langsung paham sekali lihat!
+                    </p>
+                </div>
+
+                <!-- Slide Controls -->
+                <div class="flex items-center gap-3 self-start sm:self-end bg-white px-3.5 py-2 rounded-full border-2 border-sage-200 shadow-sm">
+                    <span id="feature-counter" class="font-bold text-xs sm:text-sm text-sage-900 px-1">1 / 7</span>
+                    <button onclick="slideFeatures(-1)" aria-label="Geser ke kiri"
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sage-100 hover:bg-sage-600 text-sage-900 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="slideFeatures(1)" aria-label="Geser ke kanan"
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center shadow-sm transition-all active:scale-90">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Scroll-Snap Carousel -->
+            <div id="feature-carousel" onscroll="updateFeatureIndicator()"
+                 class="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth">
+
+                <!-- FITUR #1: KARTU & REKENINGMU + MUTASI SALDO -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-gold-300 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-gold-100 text-sage-900 font-bold text-xs">💳 Fitur #1 • Kartu & Rekening</span>
+                            <span class="text-[11px] font-bold text-sage-600">Favorit Bestie ⭐</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #1 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Kartu & Rekeningmu Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-cream-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[8px] font-extrabold text-sage-900 uppercase block">KARTU & REKENINGMU</span>
+                                            <span class="text-[7px] font-semibold text-sage-600 block">Ketuk kartu untuk ganti</span>
+                                        </div>
+                                        <span class="px-2 py-0.5 rounded-full bg-sage-100 border border-sage-300 font-extrabold text-[8.5px] text-sage-900">Rp32.600.000</span>
+                                    </div>
+
+                                    <div>
+                                        <div class="px-2.5 py-1 rounded-t-xl bg-[#D4E5C7] border border-[#B8CFA7] flex justify-between text-[8px] font-bold text-sage-900">
+                                            <span>💰 Tabungan (ATM 2)</span>
+                                            <span class="font-mono text-sage-700">•••• 9312</span>
+                                        </div>
+                                        <div class="px-2.5 py-1 -mt-1 rounded-t-xl bg-[#F5DAE0] pink-card-dots border border-[#E5BEC7] flex justify-between text-[8px] font-bold text-[#4A202A]">
+                                            <span>📱 SeaBank / E-Wallet</span>
+                                            <span class="font-mono text-[#7D4352]">•••• 2585</span>
+                                        </div>
+                                        <div class="p-2.5 -mt-1 rounded-xl bg-gradient-to-br from-[#D8EAFA] to-[#BBD8F4] border border-[#A5C9EC] shadow-xs space-y-1">
+                                            <div class="flex justify-between items-center text-[8.5px] font-extrabold text-[#172B42]">
+                                                <span>🏛️ Rekening Utama</span>
+                                                <span class="font-mono text-[7.5px] text-[#345478]">•••• 7845</span>
+                                            </div>
+                                            <div>
+                                                <span class="text-[7px] text-[#3C5C80] block">Saldo Aktif</span>
+                                                <span class="font-extrabold text-sm text-[#13253B] leading-tight">Rp21.500.000</span>
+                                            </div>
+                                            <div class="flex justify-between items-center pt-0.5">
+                                                <span class="text-[7.5px] font-extrabold text-[#264363]">bestielevin</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-[#1C2B3D] text-white text-[7px] font-bold">+ Tambah Kartu</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-2 rounded-xl bg-white border border-sage-200 space-y-1">
+                                        <span class="font-extrabold text-[8.5px] text-sage-900 block">⇄ Pindah Saldo / Mutasi Rekening</span>
+                                        <p class="text-[7px] text-sage-600 leading-tight">Pindah saldo antar-ATM / e-wallet tanpa kacaukan hitungan masuk & keluar.</p>
+                                        <div class="flex items-center gap-1 text-[7.5px] font-bold text-sage-900 pt-0.5">
+                                            <span class="flex-1 px-1.5 py-0.5 rounded bg-sage-50 border border-sage-200 truncate">🏛️ Rekening Utama</span>
+                                            <span>→</span>
+                                            <span class="flex-1 px-1.5 py-0.5 rounded bg-sage-50 border border-sage-200 truncate">📱 SeaBank</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Kartu & Rekeningmu + Mutasi</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Tumpukan kartu rekening & e-wallet estetik yang bisa diketuk, lengkap dengan <strong>Pindah Saldo / Mutasi</strong> tanpa ngacauin laporan!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #2: DASHBOARD PINTAR & TREN ARUS KAS BULANAN -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs">📊 Fitur #2 • Dashboard</span>
+                            <span class="text-[11px] font-bold text-sage-600">Ringkasan Otomatis</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #2 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Dashboard Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-cream-100">
+                                    <div class="p-2.5 rounded-xl bg-sage-600 text-white space-y-2">
+                                        <div class="flex items-center justify-between gap-1">
+                                            <p class="font-bold text-[10px] leading-tight">Halo, Bestie Levin! Ringkasanmu 👋</p>
+                                            <span class="text-xs flex-shrink-0">🌰</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1.5 text-[8px]">
+                                            <div class="bg-white/10 px-2 py-1 rounded-lg">
+                                                <span class="text-sage-200 block text-[7px]">TOTAL PEMASUKAN</span>
+                                                <span class="font-extrabold text-[9.5px] text-white">Rp146.100.000</span>
+                                            </div>
+                                            <div class="bg-white/10 px-2 py-1 rounded-lg">
+                                                <span class="text-sage-200 block text-[7px]">TOTAL TABUNGAN</span>
+                                                <span class="font-extrabold text-[9.5px] text-gold-300">Rp68.100.000</span>
+                                            </div>
+                                            <div class="bg-white/10 px-2 py-1 rounded-lg">
+                                                <span class="text-sage-200 block text-[7px]">TOTAL PENGELUARAN</span>
+                                                <span class="font-extrabold text-[9.5px] text-white">Rp15.250.000</span>
+                                            </div>
+                                            <div class="bg-white/10 px-2 py-1 rounded-lg">
+                                                <span class="text-sage-200 block text-[7px]">SALDO SEMUA BANK</span>
+                                                <span class="font-extrabold text-[9.5px] text-white">Rp143.700.000</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-xl border border-sage-200 space-y-1">
+                                        <div class="flex items-center justify-between text-[8px] font-bold">
+                                            <span class="text-sage-900">📈 Tren Arus Kas Bulanan</span>
+                                            <span><span class="text-sage-600">● surplus</span> <span class="text-rose-500">● defisit</span></span>
+                                        </div>
+                                        <svg viewBox="0 0 220 42" class="w-full h-10 overflow-visible">
+                                            <path d="M 10 26 L 42 29 L 74 18 L 106 22 L 138 14 L 170 28 L 205 11" fill="none" stroke="#4A773C" stroke-width="2.2" stroke-linecap="round"/>
+                                            <circle cx="10" cy="26" r="3" fill="#4A773C"/>
+                                            <circle cx="42" cy="29" r="3" fill="#4A773C"/>
+                                            <circle cx="74" cy="18" r="3" fill="#4A773C"/>
+                                            <circle cx="106" cy="22" r="3" fill="#4A773C"/>
+                                            <circle cx="138" cy="14" r="3" fill="#4A773C"/>
+                                            <circle cx="170" cy="28" r="3" fill="#E11D48"/>
+                                            <circle cx="205" cy="11" r="3" fill="#4A773C"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Dashboard & Tren Arus Kas Bulanan</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Pantau otomatis <strong>Total Pemasukan, Tabungan, Pengeluaran & Saldo Semua Bank</strong> plus grafik titik surplus vs defisit tiap bulan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #3: TOP 5 KATEGORI & ANALISIS PEMASUKAN/PENGELUARAN -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-gold-100 text-sage-900 font-bold text-xs">🏆 Fitur #3 • Top 5 Kategori</span>
+                            <span class="text-[11px] font-bold text-sage-600">Analisis Otomatis</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #3 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Top 5 Kategori Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-white">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-extrabold text-[10.5px] text-sage-900">🏆 Top 5 Kategori Tahun Ini</span>
+                                        <span class="text-xs">🌰</span>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <span class="text-[8px] font-bold text-sage-600 block">Pemasukan Terbesar</span>
+                                        <div class="flex justify-between text-[9px] font-extrabold text-sage-900">
+                                            <span>💼 Gaji Pekerjaan</span>
+                                            <span>Rp35.000.000</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-sage-100 rounded-full overflow-hidden">
+                                            <div class="h-full bg-sage-600 rounded-full w-full"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <span class="text-[8px] font-bold text-sage-600 block">Pengeluaran Terbesar</span>
+                                        <div>
+                                            <div class="flex justify-between text-[8.5px] font-bold text-sage-900"><span>🏠 Kos & Tagihan</span><span>Rp6.700.000</span></div>
+                                            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-rose-500 rounded-full w-[92%]"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[8.5px] font-bold text-sage-900"><span>🛍️ Belanja Kebutuhan</span><span>Rp4.780.000</span></div>
+                                            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-rose-500 rounded-full w-[68%]"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[8.5px] font-bold text-sage-900"><span>🍔 Makan & Minum</span><span>Rp1.450.000</span></div>
+                                            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-rose-500 rounded-full w-[26%]"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Top 5 Kategori & Analisis Pos</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Langsung terlihat <strong>Pemasukan & Pengeluaran Terbesar</strong> (Kos, Belanja, Cicilan, Makan) lewat peringkat bar visual yang jujur.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #4: PENGATURAN BATAS BUDGET BULANAN -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs">🎯 Fitur #4 • Budget Limit</span>
+                            <span class="text-[11px] font-bold text-sage-600">Anti Boncos</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #4 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Pengaturan Batas Budget Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-white">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-extrabold text-[10px] text-sage-900">🎯 Budget Pengeluaran Bulan Ini</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-sage-600 text-white text-[8px] font-bold">✓ Simpan</span>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-sage-50 border border-sage-200 space-y-1.5">
+                                        <div class="flex justify-between items-center text-[8.5px] font-bold text-sage-900">
+                                            <span>Target Maksimal / Bulan</span>
+                                            <span class="px-2 py-0.5 rounded bg-sage-100 text-sage-900 font-extrabold">Rp 9.000.000</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1 text-[8px] font-bold">
+                                            <div class="bg-white px-2 py-1 rounded-lg border border-sage-200 flex justify-between"><span>🍔 Makan</span><span>2 Jt</span></div>
+                                            <div class="bg-white px-2 py-1 rounded-lg border border-sage-200 flex justify-between"><span>🏠 Kos</span><span>3 Jt</span></div>
+                                            <div class="bg-white px-2 py-1 rounded-lg border border-sage-200 flex justify-between"><span>🛍️ Belanja</span><span>1 Jt</span></div>
+                                            <div class="bg-white px-2 py-1 rounded-lg border border-sage-200 flex justify-between"><span>🎧 Hiburan</span><span>500rb</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1 text-[8.5px]">
+                                        <div class="flex justify-between font-bold text-sage-900">
+                                            <span>🍔 Makan & Minum</span>
+                                            <span>Rp380rb / Rp2.000.000</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-sage-100 rounded-full overflow-hidden"><div class="h-full bg-sage-600 w-[19%]"></div></div>
+                                        <span class="text-[8px] font-bold text-sage-600 block">✅ Masih aman, lanjutkan! Sisa Rp1.620.000.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Pengaturan Batas Budget Bulanan</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Atur batas maksimal tiap pos pengeluaran (Makan, Kos, Hiburan, Cicilan) dengan <strong>indikator sisa budget aman</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #5: TABUNGAN IMPIAN & KALKULATOR DANA DARURAT (COACH LEVIN) -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-gold-100 text-sage-900 font-bold text-xs">🎯 Fitur #5 • Tabungan</span>
+                            <span class="text-[11px] font-bold text-sage-600">Impian & Darurat</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #5 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Tabungan Impian & Dana Darurat Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-cream-100">
+                                    <div class="p-2.5 rounded-xl bg-sage-600 text-white space-y-1.5">
+                                        <div class="flex items-center justify-between">
+                                            <span class="px-2 py-0.5 rounded-full bg-gold-300 text-sage-900 text-[7.5px] font-extrabold">Fokus Utama ⭐</span>
+                                            <span class="px-2 py-0.5 rounded-lg bg-gold-300 text-sage-900 text-[8px] font-extrabold">+ Rp500rb</span>
+                                        </div>
+                                        <p class="font-bold text-[10.5px] leading-tight">🏠 Road to DP Rumah Impian</p>
+                                        <div class="px-2 py-1 rounded-lg bg-sage-900/45 border border-sage-400/25 text-[7px] text-sage-100 leading-tight">
+                                            <span class="font-extrabold text-gold-300 block">COACH LEVIN • SPILL THE PROGRESS ✨</span>
+                                            Sisa Rp56.900.000 lagi ke impianmu, dikit bgt nih! 🔥
+                                        </div>
+                                        <div class="flex items-baseline justify-between">
+                                            <span class="font-extrabold text-sm text-gold-300">Rp23.100.000</span>
+                                            <span class="text-[8px] text-sage-100">28.9% • Target Rp80 Jt</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-sage-900/50 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gold-300 rounded-full w-[29%]"></div>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white border border-sage-200 space-y-1">
+                                        <div class="flex justify-between items-center text-[8.5px] font-extrabold text-sage-900">
+                                            <span>🛡️ Dana Darurat (6x)</span>
+                                            <span class="text-sage-600">60% Tercapai</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-sage-100 rounded-full overflow-hidden">
+                                            <div class="h-full bg-sage-600 rounded-full w-[60%]"></div>
+                                        </div>
+                                        <div class="flex justify-between text-[7px] font-bold text-sage-600">
+                                            <span>Terkumpul: Rp18.000.000</span>
+                                            <span class="text-rose-600">Kurang: Rp12.000.000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Tabungan Impian & Dana Darurat</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Kawal <strong>Fokus Utama Impian</strong> bareng Coach Levin dengan tombol setor cepat <code>+ Rp500rb</code> & kalkulator <strong>Dana Darurat 6x</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #6: SIMULASI TABUNGAN BERTUMBUH & INVESTASI -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs">📈 Fitur #6 • Investasi</span>
+                            <span class="text-[11px] font-bold text-sage-600">Simulasi Compounding</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-300">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #6 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Simulasi Tabungan Bertumbuh Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-cream-100">
+                                    <div class="px-2.5 py-1.5 rounded-xl bg-sage-600 text-white flex items-center justify-between gap-1.5">
+                                        <div class="min-w-0">
+                                            <span class="inline-block px-1.5 py-0.2 rounded bg-sage-200 text-sage-900 text-[7px] font-extrabold uppercase">Simulasi Compounding</span>
+                                            <p class="font-bold text-[10px] leading-tight truncate mt-0.5">Simulasi Tabungan Bertumbuh</p>
+                                        </div>
+                                        <span class="text-sm flex-shrink-0">🌰</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1 text-[7.5px] font-bold">
+                                        <span class="px-1.5 py-0.5 rounded-full bg-sage-100 text-sage-900 border border-sage-300">Reksadana (5%)</span>
+                                        <span class="px-1.5 py-0.5 rounded-full bg-white text-sage-700 border border-sage-200">Obligasi/SBN (6.5%)</span>
+                                        <span class="px-1.5 py-0.5 rounded-full bg-white text-sage-700 border border-sage-200">Saham (10%)</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1 text-left">
+                                        <div class="p-1.5 rounded-lg bg-white border border-sage-200">
+                                            <span class="text-[7px] text-sage-600 block">Pokok Disetor</span>
+                                            <span class="font-extrabold text-[9px] text-sage-900">Rp370 Jt</span>
+                                        </div>
+                                        <div class="p-1.5 rounded-lg bg-white border border-sage-200">
+                                            <span class="text-[7px] text-sage-600 block">Profit Bunga</span>
+                                            <span class="font-extrabold text-[9px] text-sage-600">Rp187 Jt</span>
+                                        </div>
+                                        <div class="p-1.5 rounded-lg bg-sage-600 text-white">
+                                            <span class="text-[7px] text-sage-100 block">Nilai Akhir</span>
+                                            <span class="font-extrabold text-[9px] text-gold-300">Rp557 Jt</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white px-2 py-1.5 rounded-xl border border-sage-200">
+                                        <div class="flex items-center justify-between text-[7px] font-bold text-sage-700 mb-1">
+                                            <span>Pertumbuhan Pokok vs Imbal Hasil</span>
+                                            <span>15 Thn</span>
+                                        </div>
+                                        <div class="flex items-end gap-1 h-9">
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[10%] rounded-t-xs"></div><div class="bg-gold-300 h-[16%]"></div></div>
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[15%] rounded-t-xs"></div><div class="bg-gold-300 h-[24%]"></div></div>
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[20%] rounded-t-xs"></div><div class="bg-gold-300 h-[32%]"></div></div>
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[25%] rounded-t-xs"></div><div class="bg-gold-300 h-[40%]"></div></div>
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[30%] rounded-t-xs"></div><div class="bg-gold-300 h-[48%]"></div></div>
+                                            <div class="flex-1 flex flex-col justify-end h-full"><div class="bg-sage-600 h-[36%] rounded-t-xs"></div><div class="bg-gold-300 h-[56%]"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-sage-900">Simulasi Tabungan Bertumbuh</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-1 leading-relaxed">
+                            Hitung proyeksi bunga majemuk dari setoran rutinmu (Reksadana 5%, SBN 6.5%, Saham 10%) lengkap dengan grafik tahunan!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FITUR #7: MULTI-CURRENCY, BILINGUAL & 4 TEMA ESTETIK -->
+                <div class="feature-card snap-start flex-shrink-0 w-[86%] sm:w-[355px] p-5 rounded-[2rem] bg-sage-600 text-white border-2 border-sage-700 shadow-card-pop flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-gold-300 text-sage-900 font-bold text-xs">🎨 Fitur #7 • Tema & Global</span>
+                            <span class="text-[11px] font-bold text-sage-100">Custom Mood</span>
+                        </div>
+
+                        <div class="relative h-[265px] w-full rounded-2xl bg-sage-900 p-1.5 shadow-inner overflow-hidden border-2 border-sage-400/50">
+                            <div class="w-16 h-1.5 bg-sage-700 rounded-full mx-auto mb-1.5"></div>
+                            <div class="relative w-full h-[242px] rounded-xl bg-cream-50 text-sage-900 overflow-hidden">
+                                <!-- GANTI SCREENSHOT ASLI FITUR #7 DI SINI: isi src="nama-file.png" -->
+                                <img src="" alt="Screenshot Tema & Mata Uang Levin Pro" class="hidden w-full h-full object-cover object-top"
+                                     onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                     onerror="this.classList.add('hidden')">
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between text-left bg-cream-100">
+                                    <div class="p-2 rounded-xl bg-white border border-sage-200 space-y-1.5">
+                                        <span class="text-[8.5px] font-extrabold text-sage-900 block">🎨 Pilih 4 Tema Estetik:</span>
+                                        <div class="flex flex-wrap gap-1 text-[8.5px] font-extrabold">
+                                            <span style="background-color:#FFFFFF;color:#2F4F24;border:1px solid #CFE0B8;" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full">🌿 Emerald</span>
+                                            <span style="background-color:#E0F2FE;color:#0C4A6E;" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full">🩵 Baby Blue</span>
+                                            <span style="background-color:#FCE7F3;color:#831843;" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full">🩷 Soft Pink</span>
+                                            <span style="background-color:#1E2A1B;color:#F4C95D;" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full">🌙 Dark</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white border border-sage-200 space-y-1">
+                                        <span class="text-[8.5px] font-extrabold text-sage-900 block">🧾 Hutang Piutang + Multi-Currency:</span>
+                                        <p class="text-[7.5px] text-sage-700 font-semibold leading-snug">Rekap split bill & cicilan anti lupa, support bahasa <strong>ID / EN</strong>, serta pilihan mata uang lokal & global.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-lg text-white">Multi-Currency, Hutang Piutang & 4 Tema</h3>
+                        <p class="text-xs text-sage-100 font-medium mt-1 leading-relaxed">
+                            Rekap utang-piutang anti lupa, bebas ganti <strong>4 Tema Gemash</strong>, dukungan <strong>Multi-Currency & Bilingual (ID / EN)</strong> + Backup JSON!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Interactive Progress Dots -->
+            <div class="flex items-center justify-center gap-2 mt-2" id="feature-dots">
+                <button onclick="scrollToFeature(0)" class="h-2.5 w-8 rounded-full bg-sage-600 transition-all" aria-label="Fitur 1"></button>
+                <button onclick="scrollToFeature(1)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 2"></button>
+                <button onclick="scrollToFeature(2)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 3"></button>
+                <button onclick="scrollToFeature(3)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 4"></button>
+                <button onclick="scrollToFeature(4)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 5"></button>
+                <button onclick="scrollToFeature(5)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 6"></button>
+                <button onclick="scrollToFeature(6)" class="h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Fitur 7"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CLEAN INTERACTIVE 50/30/20 SALARY SIMULATOR -->
+    <section id="simulator" class="py-14 sm:py-24 bg-white border-y-2 border-sage-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-100 text-sage-900 font-bold text-xs mb-2">
+                    🧮 Mainan Kalkulator Gaji 50/30/20
+                </span>
+                <h2 class="font-extrabold text-2xl sm:text-4xl text-sage-900">
+                    Masukin gajimu sekarang, biar Coach Levin hitungkan jatahnya! 🌰
+                </h2>
+                <p class="text-xs sm:text-base text-sage-700 font-medium mt-2">
+                    Langsung kelihatan batas aman jajan & target tabungan bulananmu dalam hitungan detik.
+                </p>
+            </div>
+
+            <div class="w-full rounded-[2rem] sm:rounded-[2.25rem] bg-sage-50 border-4 border-sage-200 p-4 sm:p-10 shadow-cute">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                    
+                    <!-- Left: Salary Input & Coach Levin Mascot Tip (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-4 sm:space-y-5 min-w-0">
+                        <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-sage-200 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="income-input" id="sim-income-label" class="text-xs font-extrabold uppercase tracking-wider text-sage-600 block">
+                                    Pemasukan Bulanan Kamu (IDR)
+                                </label>
+                                <!-- Unobtrusive Compact Currency Selector -->
+                                <select id="sim-curr-select" onchange="setAppCurrency(this.value)" aria-label="Ganti mata uang simulasi"
+                                        class="px-2.5 py-1 rounded-xl bg-cream-100 border border-sage-200 font-bold text-[11px] text-sage-900 focus:outline-none focus:border-sage-600 cursor-pointer">
+                                    <option value="IDR" selected>🇮🇩 IDR</option>
+                                    <option value="MYR">🇲🇾 MYR</option>
+                                    <option value="SGD">🇸🇬 SGD</option>
+                                    <option value="USD">🇺🇸 USD</option>
+                                    <option value="EUR">🇪🇺 EUR</option>
+                                    <option value="JPY">🇯🇵 JPY</option>
+                                    <option value="AUD">🇦🇺 AUD</option>
+                                    <option value="KRW">🇰🇷 KRW</option>
+                                </select>
+                            </div>
+
+                            <div class="relative flex items-center">
+                                <span id="sim-currency-symbol" class="absolute left-4 font-bold text-base sm:text-lg text-sage-600">Rp</span>
+                                <input type="number" id="income-input" value="6000000" min="1" step="any" oninput="calculateBudget()"
+                                       class="w-full pl-14 pr-4 py-3 sm:py-3.5 rounded-2xl bg-cream-100 border-2 border-sage-200 focus:border-sage-600 focus:outline-none font-extrabold text-lg sm:text-2xl text-sage-900">
+                            </div>
+
+                            <!-- Dynamic Quick Preset Chips -->
+                            <div class="flex flex-wrap gap-1.5 sm:gap-2" id="sim-preset-buttons"></div>
+                        </div>
+
+                        <!-- Cute Coach Levin Mascot Reaction Box -->
+                        <div class="p-4 rounded-3xl bg-white border-2 border-gold-300 flex items-center gap-3 sm:gap-3.5 shadow-sm">
+                            <div data-levin-mascot-slot class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-gold-300 flex-shrink-0 overflow-hidden bg-gradient-to-br from-[#F7E8C3] to-[#C6DEC1]"></div>
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-extrabold text-gold-500 uppercase tracking-wider block">Coach Levin:</span>
+                                <p id="levin-advice-text" class="text-xs sm:text-sm font-bold text-sage-900 mt-0.5 leading-snug break-words">
+                                    “Mantap! Jatah self-reward-mu Rp 1.800.000 aman dipakai jajan, dan dalam setahun tabunganmu terkumpul Rp 14.400.000! 🪙✨”
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: 3 Result Cards (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-3.5 sm:space-y-4 min-w-0">
+                        <!-- 50% Needs -->
+                        <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
+                            <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sage-100 text-sage-900 font-extrabold text-sm sm:text-base flex items-center justify-center flex-shrink-0">
+                                    50%
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 id="sim-needs-title" class="font-extrabold text-sm sm:text-lg text-sage-900">Needs (Kebutuhan Wajib)</h3>
+                                    <p id="sim-needs-desc" class="text-xs text-sage-700 font-medium">Kos/sewa, makan harian, transport, kuota & tagihan.</p>
+                                </div>
+                            </div>
+                            <div class="pl-14 sm:pl-0 sm:text-right flex-shrink-0">
+                                <span id="res-needs" class="font-extrabold text-lg sm:text-2xl text-sage-900 break-words">
+                                    Rp 3.000.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 30% Wants -->
+                        <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
+                            <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gold-100 text-sage-900 font-extrabold text-sm sm:text-base flex items-center justify-center flex-shrink-0">
+                                    30%
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 id="sim-wants-title" class="font-extrabold text-sm sm:text-lg text-sage-900">Wants (Self-Reward & Nongkrong)</h3>
+                                    <p id="sim-wants-desc" class="text-xs text-sage-700 font-medium">Matcha latte, nonton bioskop, checkout keranjang.</p>
+                                </div>
+                            </div>
+                            <div class="pl-14 sm:pl-0 sm:text-right flex-shrink-0">
+                                <span id="res-wants" class="font-extrabold text-lg sm:text-2xl text-sage-900 break-words">
+                                    Rp 1.800.000
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 20% Savings -->
+                        <div class="p-4 sm:p-5 rounded-3xl bg-sage-600 text-white border-2 border-sage-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shadow-md">
+                            <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gold-300 text-sage-900 font-extrabold text-sm sm:text-base flex items-center justify-center flex-shrink-0">
+                                    20%
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 id="sim-savings-title" class="font-extrabold text-sm sm:text-lg">Savings & Masa Depan</h3>
+                                    <p id="sim-savings-desc" class="text-xs text-sage-100 font-medium">Dana darurat, tabungan impian & simulasi investasi.</p>
+                                </div>
+                            </div>
+                            <div class="pl-14 sm:pl-0 sm:text-right flex-shrink-0">
+                                <span id="res-savings" class="font-extrabold text-lg sm:text-2xl text-gold-300 break-words">
+                                    Rp 1.200.000
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. COMPACT HORIZONTAL SWIPEABLE TESTIMONIALS CAROUSEL ('KATA BESTIE') -->
+    <section id="testimoni" class="py-12 sm:py-20 bg-cream-100 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-8">
+                <div class="max-w-xl">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs mb-2 border border-sage-200">
+                        💌 Kata Bestie Pengguna Levin Pro
+                    </span>
+                    <h2 class="font-extrabold text-2xl sm:text-3xl text-sage-900 leading-tight">
+                        Bukan cuma gemash, tapi beneran nyelametin dompet!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-sage-700 font-medium mt-1">
+                        Geser ke kanan buat baca review jujur dari teman-teman di berbagai kota & negara 👉
+                    </p>
+                </div>
+
+                <!-- Testimonial Slide Controls -->
+                <div class="flex items-center gap-2.5 self-start sm:self-end bg-white px-3 py-1.5 rounded-full border-2 border-sage-200 shadow-sm">
+                    <span id="testi-counter" class="font-bold text-xs text-sage-900 px-1">1 / 4</span>
+                    <button onclick="slideTestimonials(-1)" aria-label="Testimoni sebelumnya"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage-100 hover:bg-sage-600 text-sage-900 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="slideTestimonials(1)" aria-label="Testimoni berikutnya"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center shadow-sm transition-all active:scale-90">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Swipeable Track -->
+            <div id="testi-carousel" onscroll="updateTestiIndicator()"
+                 class="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 scroll-smooth">
+                
+                <!-- Testi 1 -->
+                <div class="testi-card snap-start flex-shrink-0 w-[85%] sm:w-[340px] p-5 rounded-[1.75rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs tracking-tight">⭐⭐⭐⭐⭐</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sage-100 text-sage-900 font-bold text-[10px]">✓ Verified Buyer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-900 font-medium leading-relaxed">
+                            “Dulu tiap habis gajian pasti kebobolan gara-gara jajan kopi & delivery. Sejak pake <strong>Levin Pro</strong> bareng Coach Levin, aku jadi rajin nyatet tiap hari! Bulan kedua udah kekumpul <strong>Rp 2,1 juta</strong> buat Dana Darurat.”
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-sage-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sage-200 text-sage-900 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                            NA
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-sage-900 truncate">Nadia Alatas</h4>
+                            <span class="text-[11px] text-sage-600 font-semibold block truncate">Content Creator • Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="testi-card snap-start flex-shrink-0 w-[85%] sm:w-[340px] p-5 rounded-[1.75rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs tracking-tight">⭐⭐⭐⭐⭐</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sage-100 text-sage-900 font-bold text-[10px]">✓ Verified Buyer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-900 font-medium leading-relaxed">
+                            “Suka banget sama fitur <strong>Pindah Saldo / Mutasi Rekening</strong>! Tiap top up SeaBank atau GoPay dari rekening utama, hitungan pengeluaran bulananku nggak ikut kacau lagi. Super rapi & ringan di HP!”
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-sage-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gold-100 text-sage-900 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                            CR
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-sage-900 truncate">Clarissa Renata</h4>
+                            <span class="text-[11px] text-sage-600 font-semibold block truncate">Freelancer • Bandung</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="testi-card snap-start flex-shrink-0 w-[85%] sm:w-[340px] p-5 rounded-[1.75rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs tracking-tight">⭐⭐⭐⭐⭐</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sage-100 text-sage-900 font-bold text-[10px]">✓ Verified Buyer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-900 font-medium leading-relaxed">
+                            “Kerja remote dibayar valas & punya tabungan di luar negeri jadi gampang banget dipantau karena support <strong>multi-currency & bilingual ID/EN</strong>. Bayar sekali langsung akses selamanya!”
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-sage-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sage-200 text-sage-900 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                            AF
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-sage-900 truncate">Aisyah Farhana</h4>
+                            <span class="text-[11px] text-sage-600 font-semibold block truncate">UI/UX Designer • Kuala Lumpur & SG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 4 -->
+                <div class="testi-card snap-start flex-shrink-0 w-[85%] sm:w-[340px] p-5 rounded-[1.75rem] bg-white border-2 border-sage-200 shadow-card-pop flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs tracking-tight">⭐⭐⭐⭐⭐</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sage-100 text-sage-900 font-bold text-[10px]">✓ Verified Buyer</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-900 font-medium leading-relaxed">
+                            “Fitur <strong>Batas Budget per Kategori</strong> sama progress bar <strong>Tabungan Impian</strong> bikin aku jauh lebih disiplin. Nggak perlu pusing ngitung manual lagi, buka di iPhone maupun laptop tampilannya tetap estetik!”
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-sage-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gold-100 text-sage-900 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                            RK
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-sage-900 truncate">Rizky Kurniawan</h4>
+                            <span class="text-[11px] text-sage-600 font-semibold block truncate">Digital Marketer • Surabaya</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Testimonial Dot Indicators -->
+            <div class="flex items-center justify-center gap-2 mt-2" id="testi-dots">
+                <button onclick="scrollToTesti(0)" class="h-2 w-7 rounded-full bg-sage-600 transition-all" aria-label="Testimoni 1"></button>
+                <button onclick="scrollToTesti(1)" class="h-2 w-2 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Testimoni 2"></button>
+                <button onclick="scrollToTesti(2)" class="h-2 w-2 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Testimoni 3"></button>
+                <button onclick="scrollToTesti(3)" class="h-2 w-2 rounded-full bg-sage-200 hover:bg-sage-400 transition-all" aria-label="Testimoni 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. HIGH-CONVERTING CHECKOUT CARD (#checkout-section — 3-WAVE PRICING & RP 99.000) -->
+    <section id="checkout-section" class="py-14 sm:py-24 bg-white border-t-2 border-sage-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-100 text-sage-900 font-bold text-xs mb-2">
+                    🌰 Investasi Sekali Seumur Hidup
+                </span>
+                <h2 class="font-extrabold text-2xl sm:text-4xl text-sage-900">
+                    Lebih murah dari sekali nongkrong akhir pekan, tapi nyelametin jutaan rupiah uangmu!
+                </h2>
+            </div>
+
+            <!-- Cute & Punchy Checkout Card -->
+            <div class="max-w-xl mx-auto rounded-[2.25rem] sm:rounded-[2.5rem] bg-sage-600 text-white p-5 sm:p-10 border-4 border-sage-700 shadow-cute relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-sage-400/25 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <!-- Synced 2-Hour Countdown inside Card -->
+                    <div class="mb-6 p-3.5 rounded-2xl bg-sage-900/65 border border-sage-400/30 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                            ⏳ Promo Gelombang 2 Berakhir Dalam:
+                        </span>
+                        <span id="card-countdown" class="font-mono font-extrabold text-sm sm:text-base bg-gold-300 text-sage-900 px-3 py-0.5 rounded-xl">
+                            02:00:00
+                        </span>
+                    </div>
+
+                    <!-- Header with Coach Levin Mascot Avatar & Badge -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-sage-500">
+                        <div class="flex items-center gap-3.5">
+                            <div data-levin-mascot-slot class="w-14 h-14 rounded-2xl border-2 border-gold-300 overflow-hidden bg-gradient-to-br from-[#F7E8C3] to-[#C6DEC1] flex-shrink-0 shadow-sm"></div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-gold-300 block">+ Coach Levin Inside 🌰</span>
+                                <h3 class="font-extrabold text-2xl sm:text-3xl leading-tight">Levin Pro</h3>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full bg-white/15 text-cream-50 text-xs font-bold whitespace-nowrap">
+                            Lifetime Access
+                        </span>
+                    </div>
+
+                    <!-- 5 Concise, Punchy Single-Line Benefit Bullet Points -->
+                    <div class="py-6 border-b border-sage-500">
+                        <ul class="space-y-3 text-xs sm:text-sm font-semibold text-cream-50 leading-snug">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 mt-0.5 rounded-full bg-gold-300 text-sage-900 flex items-center justify-center text-xs font-extrabold flex-shrink-0">✓</span>
+                                <span>Kartu Rekening & E-Wallet estetik + Pindah Saldo anti kacaukan laporan</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 mt-0.5 rounded-full bg-gold-300 text-sage-900 flex items-center justify-center text-xs font-extrabold flex-shrink-0">✓</span>
+                                <span>Lacak bocor halus harian dalam 5 detik — ketahuan duit “tiba-tiba habis” ke mana</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 mt-0.5 rounded-full bg-gold-300 text-sage-900 flex items-center justify-center text-xs font-extrabold flex-shrink-0">✓</span>
+                                <span>Batas budget kategori & auto-split 50/30/20 — bebas jajan tanpa ganggu tabungan</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 mt-0.5 rounded-full bg-gold-300 text-sage-900 flex items-center justify-center text-xs font-extrabold flex-shrink-0">✓</span>
+                                <span>Progress bar Impian, Dana Darurat, Simulasi Investasi & utang-piutang anti lupa</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 mt-0.5 rounded-full bg-gold-300 text-sage-900 flex items-center justify-center text-xs font-extrabold flex-shrink-0">✓</span>
+                                <span>Bebas pilih 4 Tema Estetik, Multi-Currency & 100% aman tanpa iklan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 3-TIERED WAVE PRICING BOX (WAVE 1: Rp 69.000 SOLD OUT -> WAVE 2: Rp 99.000 ACTIVE -> WAVE 3: Rp 149.000) -->
+                    <div class="pt-6 pb-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-gold-300">📊 Tahapan Harga Promo</span>
+                            <span class="text-[11px] font-semibold text-sage-100">Harga naik bertahap tiap kuota penuh</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <!-- Wave 1: Rp 69.000 Sold Out -->
+                            <div class="px-3.5 py-2.5 rounded-2xl bg-sage-900/45 border border-sage-500/40 flex flex-wrap items-center justify-between gap-2 opacity-80">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs flex-shrink-0">🔒</span>
+                                    <span class="text-xs font-bold text-sage-200 line-through">Gelombang 1: Rp 69.000</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/30 text-[10px] font-extrabold whitespace-nowrap">
+                                    SOLD OUT
+                                </span>
+                            </div>
+
+                            <!-- Wave 2: Rp 99.000 Active Now -->
+                            <div class="p-3.5 rounded-2xl bg-cream-50 text-sage-900 border-2 border-gold-300 shadow-md space-y-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-sage-600 animate-ping flex-shrink-0"></span>
+                                        <span class="text-xs sm:text-sm font-extrabold text-sage-900">Gelombang 2: Rp 99.000</span>
+                                    </div>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-gold-300 text-sage-900 text-[10px] font-extrabold whitespace-nowrap shadow-xs">
+                                        AKTIF SEKARANG
+                                    </span>
+                                </div>
+                                <p class="text-[11px] font-semibold text-sage-700 leading-snug">
+                                    Kuota Terbatas — hemat Rp 50.000 sebelum naik ke Gelombang 3!
+                                </p>
+                            </div>
+
+                            <!-- Wave 3: Rp 149.000 Next -->
+                            <div class="px-3.5 py-2.5 rounded-2xl bg-sage-700/60 border border-sage-400/30 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs flex-shrink-0">⏳</span>
+                                    <span class="text-xs font-bold text-sage-100">Gelombang 3: Rp 149.000</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-sage-100 text-[10px] font-bold whitespace-nowrap">
+                                    Harga Naik Berikutnya
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Price Rp 99.000 + Normal Price Rp 229.000 (Hemat 57%) + Value Anchor -->
+                    <div class="pb-6 space-y-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 text-sage-200 text-xs sm:text-sm font-semibold">
+                                <span>Harga Normal:</span>
+                                <span class="line-through text-sage-300">Rp 229.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold-300 text-sage-900 text-xs font-extrabold">Hemat 57%</span>
+                            </div>
+                            <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
+                                <span class="font-extrabold text-4xl sm:text-5xl text-white">Rp 99.000</span>
+                                <span class="text-xs sm:text-sm font-bold text-gold-300">/ akses selamanya</span>
+                            </div>
+                            <p class="text-xs text-sage-100 mt-1 font-medium">
+                                Tanpa biaya langganan bulanan atau tahunan. Beli sekali, pakai terus!
+                            </p>
+                        </div>
+
+                        <!-- Value-Anchoring Box -->
+                        <div class="p-3 rounded-2xl bg-sage-700/75 border border-gold-300/40 flex items-center gap-2.5 text-xs font-semibold text-cream-50">
+                            <span class="text-base flex-shrink-0">☕</span>
+                            <span>Cuma seharga <strong>2–3 gelas kopi</strong>, tapi nyelamatin gaji berbulan-bulan!</span>
+                        </div>
+                    </div>
+
+                    <!-- MAIN CHECKOUT CTA BUTTON LINKING DIRECTLY TO LYNK.ID -->
+                    <div class="space-y-3 pt-1">
+                        <a id="checkout-payment-link" href="http://lynk.id/levelupgrowup/v60362o62kg7/checkout" target="_blank" rel="noopener noreferrer"
+                           class="btn-tactile btn-tactile-gold w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-4 rounded-full bg-gold-300 hover:bg-gold-400 text-sage-900 font-extrabold text-sm sm:text-lg shadow-tactile-gold text-center">
+                            <span>Amankan Harga Promo Rp 99.000 Sekarang ✨</span>
+                        </a>
+                        <p class="text-center text-[11px] text-sage-100 font-medium">
+                            ⚡ Link akses langsung dikirim otomatis setelah pembayaran berhasil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONCISE FAQ ACCORDION -->
+    <section id="faq" class="py-14 sm:py-20 bg-cream-100 border-t-2 border-sage-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-100 text-sage-900 font-bold text-xs mb-2 border border-sage-200">
+                    ❓ Ada yang masih bikin penasaran?
+                </span>
+                <h2 class="font-extrabold text-2xl sm:text-3xl text-sage-900">
+                    Pertanyaan yang Sering Ditanyain Bestie
+                </h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-3xl border-2 border-sage-200 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(1)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-sage-900 hover:text-sage-600 transition-colors">
+                        <span>📱 Bisa dipakai di iPhone, Android, iPad, dan Laptop?</span>
+                        <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-sage-600 flex-shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-sage-800 font-medium leading-relaxed border-t border-sage-100 pt-3">
+                        Bisa banget! Levin Pro dirancang responsif dan super ringan untuk semua perangkat—baik di <strong>iPhone, iPad, Android, maupun Laptop</strong>—langsung siap dipakai kapan saja dengan tampilan bersih dan bebas iklan.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-3xl border-2 border-sage-200 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(2)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-sage-900 hover:text-sage-600 transition-colors">
+                        <span>💱 Apakah mendukung mata uang selain Rupiah & Bahasa Inggris?</span>
+                        <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-sage-600 flex-shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-sage-800 font-medium leading-relaxed border-t border-sage-100 pt-3">
+                        Tentu! Selain Rupiah (IDR), Levin Pro juga mendukung berbagai mata uang populer global (seperti Ringgit, Dollar, Euro, Yen, dan lainnya) serta pilihan 2 bahasa (<strong>Indonesia & English</strong>) yang bisa diganti kapan saja di pengaturan aplikasi.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-3xl border-2 border-sage-200 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(3)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-sage-900 hover:text-sage-600 transition-colors">
+                        <span>🔒 Data keuangan aku aman nggak?</span>
+                        <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-sage-600 flex-shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-sage-800 font-medium leading-relaxed border-t border-sage-100 pt-3">
+                        100% aman dan privat! Semua catatan pemasukan, pengeluaran, dan saldo rekeningmu tersimpan langsung di perangkatmu sendiri (Local Storage), bukan di server luar. Kamu juga bisa Export & Restore Backup JSON kapan saja kalau ganti HP.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-3xl border-2 border-sage-200 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(4)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-sage-900 hover:text-sage-600 transition-colors">
+                        <span>♾️ Beneran sekali bayar Rp 99.000 tanpa langganan bulanan?</span>
+                        <i id="faq-icon-4" data-lucide="chevron-down" class="w-5 h-5 text-sage-600 flex-shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-sage-800 font-medium leading-relaxed border-t border-sage-100 pt-3">
+                        Betul! Selama kuota <strong>Gelombang 2 (Rp 99.000 dari harga normal Rp 229.000)</strong> masih terbuka, kamu cukup bayar sekali di awal untuk mendapatkan akses penuh ke seluruh fitur dan modul Levin Pro selamanya tanpa biaya langganan bulanan sebelum harga naik ke Gelombang 3 (Rp 149.000).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CLEAN FOOTER ENDING STRICTLY AT COPYRIGHT 2026 -->
+    <footer class="bg-white border-t-2 border-sage-200/80 py-8 sm:py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-center gap-3 text-center">
+            <div data-levin-mascot-slot class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border-2 border-gold-300 shadow-xs overflow-hidden bg-gradient-to-br from-[#F7E8C3] via-[#EFE8CF] to-[#C5DEC0] flex-shrink-0"></div>
+            <span class="text-xs sm:text-sm font-bold text-sage-800">
+                &copy; 2026 <span class="text-sage-900">Levin Pro</span> by <span class="text-sage-900">LevelUp GrowUp</span>
+            </span>
+        </div>
+    </footer>
+
+    <!-- 11. COMPACT MINI LIVE PURCHASE TOAST IN BOTTOM-LEFT CORNER (DELAYED 4.5s ON INITIAL LOAD) -->
+    <div id="live-purchase-toast" class="fixed left-3 bottom-3 max-w-[235px] z-40 hidden">
+        <div class="bg-white/95 backdrop-blur-md border border-sage-200 shadow-lg rounded-2xl p-2 flex items-center justify-between gap-2 toast-pop">
+            <div class="flex items-center gap-2 min-w-0">
+                <div data-levin-mascot-slot class="w-[26px] h-[26px] rounded-lg border border-gold-300 overflow-hidden bg-gradient-to-br from-[#F7E8C3] to-[#C6DEC1] flex-shrink-0"></div>
+                <div class="min-w-0 leading-tight">
+                    <div class="flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sage-600 animate-ping flex-shrink-0"></span>
+                        <p id="toast-buyer" class="font-bold text-[11px] text-sage-900 truncate">Nadia • Jakarta</p>
+                    </div>
+                    <p id="toast-time" class="text-[10px] font-semibold text-sage-700 truncate mt-0.5">Baru checkout • 1m lalu 🌰</p>
+                </div>
+            </div>
+            <button onclick="dismissToast()" aria-label="Tutup notifikasi" class="p-1 rounded-full text-sage-500 hover:text-sage-900 hover:bg-sage-100 transition-colors flex-shrink-0">
+                <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // =========================================================================
+        // 1. RENDER MASKOT TUPAI COACH LEVIN ASLI (NAVBAR, HERO, SIMULATOR, FOOTER, TOAST)
+        // =========================================================================
+        function renderLevinMascotSVG(uid) {
+            return `
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" role="img" aria-label="Maskot Tupai Coach Levin memegang koin emas L">
+                <defs>
+                    <linearGradient id="bgGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7E8C3"/>
+                        <stop offset="52%" stop-color="#EFE8CF"/>
+                        <stop offset="100%" stop-color="#C5DEC0"/>
+                    </linearGradient>
+                    <radialGradient id="coinHalo_${uid}" cx="50%" cy="66%" r="34%">
+                        <stop offset="0%" stop-color="#FFF2B2" stop-opacity="0.9"/>
+                        <stop offset="55%" stop-color="#F7D36F" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#F7D36F" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="floorShadow_${uid}" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#58523A" stop-opacity="0.48"/>
+                        <stop offset="65%" stop-color="#58523A" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="#58523A" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="furHead_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9A7158"/>
+                        <stop offset="55%" stop-color="#87604A"/>
+                        <stop offset="100%" stop-color="#6F4C39"/>
+                    </linearGradient>
+                    <linearGradient id="tailFur_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9B735B"/>
+                        <stop offset="60%" stop-color="#7B5540"/>
+                        <stop offset="100%" stop-color="#5D3E2D"/>
+                    </linearGradient>
+                    <linearGradient id="tailCurl_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#F6DFC4"/>
+                        <stop offset="100%" stop-color="#DFB895"/>
+                    </linearGradient>
+                    <linearGradient id="faceCream_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#F5DFC7"/>
+                        <stop offset="65%" stop-color="#F9E9D2"/>
+                        <stop offset="100%" stop-color="#FCEFD2"/>
+                    </linearGradient>
+                    <linearGradient id="bodyFur_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#A86943"/>
+                        <stop offset="55%" stop-color="#8B5638"/>
+                        <stop offset="100%" stop-color="#6A3F28"/>
+                    </linearGradient>
+                    <linearGradient id="scarfPink_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F4C7CA"/>
+                        <stop offset="100%" stop-color="#D9989E"/>
+                    </linearGradient>
+                    <linearGradient id="coinRim_${uid}" x1="15%" y1="10%" x2="85%" y2="90%">
+                        <stop offset="0%" stop-color="#FFF5C0"/>
+                        <stop offset="30%" stop-color="#E7B94B"/>
+                        <stop offset="65%" stop-color="#B98022"/>
+                        <stop offset="100%" stop-color="#F6D574"/>
+                    </linearGradient>
+                    <linearGradient id="coinFace_${uid}" x1="10%" y1="15%" x2="90%" y2="85%">
+                        <stop offset="0%" stop-color="#F8DA7E"/>
+                        <stop offset="32%" stop-color="#FFF3B8"/>
+                        <stop offset="58%" stop-color="#DCAA3C"/>
+                        <stop offset="82%" stop-color="#F7D677"/>
+                        <stop offset="100%" stop-color="#C89328"/>
+                    </linearGradient>
+                    <linearGradient id="letterGold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF7C8"/>
+                        <stop offset="48%" stop-color="#E8BA4C"/>
+                        <stop offset="100%" stop-color="#B88121"/>
+                    </linearGradient>
+                    <linearGradient id="pawFur_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#BA7A52"/>
+                        <stop offset="100%" stop-color="#8A5436"/>
+                    </linearGradient>
+                </defs>
+
+                <rect width="400" height="400" fill="url(#bgGrad_${uid})"/>
+                <circle cx="195" cy="255" r="135" fill="url(#coinHalo_${uid})"/>
+                <ellipse cx="205" cy="306" rx="112" ry="18" fill="url(#floorShadow_${uid})"/>
+
+                <!-- Fluffy Squirrel Tail -->
+                <g stroke="#44291B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 244 166 C 292 146, 330 176, 322 214 C 316 238, 294 242, 286 226 C 280 246, 296 266, 286 286 C 276 302, 252 305, 236 303 L 236 225 Z" fill="url(#tailFur_${uid})"/>
+                    <path d="M 262 172 C 295 162, 315 184, 311 210" fill="none" stroke="#B78F74" stroke-width="3" opacity="0.65"/>
+                    <path d="M 317 215 C 314 195, 290 192, 281 209 C 273 224, 285 243, 298 237 C 306 233, 305 221, 296 220 C 290 219, 288 225, 292 228" fill="url(#tailCurl_${uid})"/>
+                </g>
+
+                <!-- Body & Pastel Pink Scarf -->
+                <g stroke="#44291B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 142 232 C 134 252, 134 286, 138 302 L 246 302 C 250 286, 250 252, 242 232 Z" fill="url(#bodyFur_${uid})"/>
+                    <path d="M 155 245 L 229 245 L 234 302 L 150 302 Z" fill="#FBEAD1" stroke="none"/>
+                    <path d="M 244 234 L 270 241 L 260 256 L 241 249 Z" fill="url(#scarfPink_${uid})"/>
+                    <path d="M 143 226 C 165 239, 219 239, 241 226 L 245 239 C 218 252, 166 252, 139 239 Z" fill="url(#scarfPink_${uid})"/>
+                </g>
+
+                <!-- Tufted Ears -->
+                <g stroke="#44291B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 136 142 C 127 118, 129 94, 136 84 L 138 77 L 143 85 L 147 76 L 151 87 C 162 98, 169 114, 171 124 Z" fill="url(#furHead_${uid})"/>
+                    <path d="M 139 134 C 134 116, 136 101, 142 94 C 151 102, 156 113, 158 123 Z" fill="#E8B6B8" stroke-width="2.6"/>
+                    <path d="M 248 142 C 257 118, 255 94, 248 84 L 246 77 L 241 85 L 237 76 L 233 87 C 222 98, 215 114, 213 124 Z" fill="url(#furHead_${uid})"/>
+                    <path d="M 245 134 C 250 116, 248 101, 242 94 C 233 102, 228 113, 226 123 Z" fill="#E8B6B8" stroke-width="2.6"/>
+                </g>
+
+                <!-- Chubby Head & Cream Mask -->
+                <g stroke="#44291B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 192 108 C 234 108, 256 135, 256 168 C 269 180, 272 204, 257 220 C 242 234, 216 236, 192 236 C 168 236, 142 234, 127 220 C 112 204, 115 180, 128 168 C 128 135, 150 108, 192 108 Z" fill="url(#furHead_${uid})"/>
+                    <path d="M 162 115 C 180 109, 204 109, 222 115" fill="none" stroke="#C59B80" stroke-width="2.5" opacity="0.75"/>
+                    <path d="M 192 152 C 180 134, 145 137, 138 167 C 122 179, 120 202, 133 216 C 147 230, 170 232, 192 232 C 214 232, 237 230, 251 216 C 264 202, 262 179, 246 167 C 239 137, 204 134, 192 152 Z" fill="url(#faceCream_${uid})" stroke="#6B4836" stroke-width="2.2"/>
+                </g>
+
+                <!-- Eyes, Blush, Nose & Smile -->
+                <g>
+                    <ellipse cx="146" cy="202" rx="13" ry="6.5" fill="#E39A9E" opacity="0.88"/>
+                    <ellipse cx="238" cy="202" rx="13" ry="6.5" fill="#E39A9E" opacity="0.88"/>
+                    <circle cx="163" cy="177" r="14.5" fill="#361F14"/>
+                    <circle cx="158.5" cy="172" r="4.8" fill="#FFFFFF"/>
+                    <circle cx="168" cy="182" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+                    <circle cx="221" cy="177" r="14.5" fill="#361F14"/>
+                    <circle cx="216.5" cy="172" r="4.8" fill="#FFFFFF"/>
+                    <circle cx="226" cy="182" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+                    <path d="M 185 190 C 185 186.5, 199 186.5, 199 190 C 199 194, 194.5 197, 192 197 C 189.5 197, 185 194, 185 190 Z" fill="#6E4430" stroke="#3D2215" stroke-width="2"/>
+                    <ellipse cx="190" cy="189" rx="3" ry="1.3" fill="#C99679" opacity="0.8"/>
+                    <path d="M 178 201 C 181 208, 190 207, 192 198 C 194 207, 203 208, 206 201" fill="none" stroke="#3D2215" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Embossed Gold Coin 'L' -->
+                <g>
+                    <circle cx="192" cy="268" r="39" fill="url(#coinRim_${uid})" stroke="#6B4416" stroke-width="3.2"/>
+                    <circle cx="192" cy="268" r="30.5" fill="url(#coinFace_${uid})" stroke="#9C6A1B" stroke-width="2"/>
+                    <path d="M 168 250 A 30 30 0 0 1 214 248" fill="none" stroke="#FFFBE0" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+                    <text x="192" y="282" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="42" fill="#8C5B14" opacity="0.65" transform="translate(1.2, 1.5)">L</text>
+                    <text x="192" y="282" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="42" fill="url(#letterGold_${uid})" stroke="#8C5B14" stroke-width="1.1">L</text>
+                </g>
+
+                <!-- Paws -->
+                <g stroke="#44291B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 139 246 C 127 254, 126 276, 141 284 C 151 289, 165 286, 168 280 C 170 276, 166 273, 161 273 C 166 272, 168 268, 164 265 C 160 263, 155 264, 152 264 C 157 262, 161 259, 158 255 C 155 252, 147 255, 144 257" fill="url(#pawFur_${uid})"/>
+                    <path d="M 245 246 C 257 254, 258 276, 243 284 C 233 289, 219 286, 216 280 C 214 276, 218 273, 223 273 C 218 272, 216 268, 220 265 C 224 263, 229 264, 232 264 C 227 262, 223 259, 226 255 C 229 252, 237 255, 240 257" fill="url(#pawFur_${uid})"/>
+                </g>
+            </svg>`;
+        }
+
+        document.querySelectorAll('[data-levin-mascot-slot]').forEach((slot, index) => {
+            slot.innerHTML = renderLevinMascotSVG('levin_v21_' + index);
+        });
+
+        lucide.createIcons();
+
+        // =========================================================================
+        // 2. COMPACT MULTI-CURRENCY DROPDOWN, BILINGUAL & HERO WALLET CARDS
+        // =========================================================================
+        const CURRENCY_CONFIG = {
+            IDR: {
+                symbol: 'Rp',
+                locale: 'id-ID',
+                totalWallet: 32600000,
+                cardBalances: [7600000, 3500000, 21500000],
+                defaultIncome: 6000000,
+                presets: [
+                    { label: 'Rp 3,5 Jt', val: 3500000 },
+                    { label: 'Rp 6 Jt', val: 6000000 },
+                    { label: 'Rp 10 Jt', val: 10000000 },
+                    { label: 'Rp 15 Jt', val: 15000000 }
+                ]
+            },
+            MYR: {
+                symbol: 'RM',
+                locale: 'ms-MY',
+                totalWallet: 14200,
+                cardBalances: [3800, 1900, 8500],
+                defaultIncome: 3500,
+                presets: [
+                    { label: 'RM 2.500', val: 2500 },
+                    { label: 'RM 3.500', val: 3500 },
+                    { label: 'RM 5.000', val: 5000 },
+                    { label: 'RM 8.000', val: 8000 }
+                ]
+            },
+            SGD: {
+                symbol: 'S$',
+                locale: 'en-SG',
+                totalWallet: 9800,
+                cardBalances: [2600, 1400, 5800],
+                defaultIncome: 3200,
+                presets: [
+                    { label: 'S$ 2.500', val: 2500 },
+                    { label: 'S$ 3.200', val: 3200 },
+                    { label: 'S$ 4.500', val: 4500 },
+                    { label: 'S$ 6.000', val: 6000 }
+                ]
+            },
+            USD: {
+                symbol: '$',
+                locale: 'en-US',
+                totalWallet: 8400,
+                cardBalances: [2200, 1100, 5100],
+                defaultIncome: 2500,
+                presets: [
+                    { label: '$ 1,500', val: 1500 },
+                    { label: '$ 2,500', val: 2500 },
+                    { label: '$ 4,000', val: 4000 },
+                    { label: '$ 6,000', val: 6000 }
+                ]
+            },
+            EUR: {
+                symbol: '€',
+                locale: 'de-DE',
+                totalWallet: 7900,
+                cardBalances: [2100, 950, 4850],
+                defaultIncome: 2400,
+                presets: [
+                    { label: '€ 1.500', val: 1500 },
+                    { label: '€ 2.400', val: 2400 },
+                    { label: '€ 3.500', val: 3500 },
+                    { label: '€ 5.000', val: 5000 }
+                ]
+            },
+            JPY: {
+                symbol: '¥',
+                locale: 'ja-JP',
+                totalWallet: 980000,
+                cardBalances: [250000, 130000, 600000],
+                defaultIncome: 280000,
+                presets: [
+                    { label: '¥ 200,000', val: 200000 },
+                    { label: '¥ 280,000', val: 280000 },
+                    { label: '¥ 400,000', val: 400000 },
+                    { label: '¥ 600,000', val: 600000 }
+                ]
+            },
+            AUD: {
+                symbol: 'A$',
+                locale: 'en-AU',
+                totalWallet: 11200,
+                cardBalances: [3000, 1500, 6700],
+                defaultIncome: 3800,
+                presets: [
+                    { label: 'A$ 2,500', val: 2500 },
+                    { label: 'A$ 3,800', val: 3800 },
+                    { label: 'A$ 5,000', val: 5000 },
+                    { label: 'A$ 7,000', val: 7000 }
+                ]
+            },
+            KRW: {
+                symbol: '₩',
+                locale: 'ko-KR',
+                totalWallet: 8900000,
+                cardBalances: [2300000, 1100000, 5500000],
+                defaultIncome: 2800000,
+                presets: [
+                    { label: '₩ 2.000.000', val: 2000000 },
+                    { label: '₩ 2.800.000', val: 2800000 },
+                    { label: '₩ 4.000.000', val: 4000000 },
+                    { label: '₩ 5.500.000', val: 5500000 }
+                ]
+            }
+        };
+
+        const HERO_CARDS = [
+            {
+                icon: '💰',
+                nameId: 'Tabungan (ATM 2)',
+                nameEn: 'Savings (ATM 2)',
+                digits: '•••• 9312',
+                themeClass: 'bg-gradient-to-br from-[#D7E9CA] via-[#CBE2BC] to-[#BBD8A8] border-[#A6C790] text-sage-900',
+                subColor: 'text-sage-700'
+            },
+            {
+                icon: '📱',
+                nameId: 'SeaBank / E-Wallet',
+                nameEn: 'SeaBank / E-Wallet',
+                digits: '•••• 2585',
+                themeClass: 'bg-gradient-to-br from-[#F9E1E7] via-[#F5D3DC] to-[#EEBFC9] pink-card-dots border-[#E2B0BC] text-[#4A202A]',
+                subColor: 'text-[#7D4352]'
+            },
+            {
+                icon: '🏛️',
+                nameId: 'Rekening Utama',
+                nameEn: 'Primary Bank Account',
+                digits: '•••• 7845',
+                themeClass: 'bg-gradient-to-br from-[#D8EAFA] via-[#CBE2F8] to-[#BBD8F4] border-[#A5C9EC] text-[#13253B]',
+                subColor: 'text-[#3C5C80]'
+            }
+        ];
+
+        let activeCurrency = 'IDR';
+        let activeLang = 'id';
+        let activeHeroCardIdx = 2;
+
+        function formatMoney(amount, currCode = activeCurrency) {
+            const cfg = CURRENCY_CONFIG[currCode] || CURRENCY_CONFIG.IDR;
+            const formattedNum = Math.round(amount).toLocaleString(cfg.locale);
+            return `${cfg.symbol} ${formattedNum}`;
+        }
+
+        function selectHeroWalletCard(idx) {
+            activeHeroCardIdx = idx;
+            renderActiveHeroCard();
+        }
+
+        function renderActiveHeroCard() {
+            const cfg = CURRENCY_CONFIG[activeCurrency];
+            const cardData = HERO_CARDS[activeHeroCardIdx];
+            const cardEl = document.getElementById('hero-wcard-active');
+
+            cardEl.className = `w-full -mt-1.5 p-4 rounded-2xl border shadow-md relative overflow-hidden space-y-3 transition-all ${cardData.themeClass}`;
+            document.getElementById('active-card-icon').textContent = cardData.icon;
+            document.getElementById('active-card-name').textContent = activeLang === 'id' ? cardData.nameId : cardData.nameEn;
+            document.getElementById('active-card-digits').textContent = cardData.digits;
+            document.getElementById('hero-active-balance-label').className = `text-[10px] font-bold block ${cardData.subColor}`;
+            document.getElementById('hero-active-balance-label').textContent = activeLang === 'id' ? 'Saldo Aktif' : 'Active Balance';
+            document.getElementById('hero-balance-value').textContent = formatMoney(cfg.cardBalances[activeHeroCardIdx]);
+            document.getElementById('hero-total-wallet-pill').textContent = formatMoney(cfg.totalWallet);
+        }
+
+        function setAppLang(lang) {
+            activeLang = lang;
+            const btnId = document.getElementById('lang-btn-id');
+            const btnEn = document.getElementById('lang-btn-en');
+            const adoptBtn = document.getElementById('header-adopt-btn');
+
+            if (lang === 'id') {
+                btnId.className = 'px-2 py-0.5 rounded-lg bg-sage-600 text-white font-bold text-[10px] transition-all';
+                btnEn.className = 'px-2 py-0.5 rounded-lg text-sage-800 hover:text-sage-900 font-bold text-[10px] transition-all';
+                if (adoptBtn) adoptBtn.innerHTML = '<span>Adopsi Levin</span><span>🌰</span>';
+                document.getElementById('hero-wallet-header').textContent = 'KARTU & REKENINGMU';
+                document.getElementById('hero-wallet-sub').textContent = 'Ketuk kartu di bawah untuk ganti';
+                document.getElementById('hero-total-label').textContent = 'Total Semua Saldo:';
+                document.getElementById('hero-levin-speech').innerHTML = '“Halo bestie! Aku <span class="text-sage-600 underline decoration-gold-300 decoration-2">Coach Levin</span>. Ketuk kartu di atas buat cek saldo ATM, SeaBank, atau E-Wallet tanpa ribet!”';
+                document.getElementById('sim-needs-title').textContent = 'Needs (Kebutuhan Wajib)';
+                document.getElementById('sim-needs-desc').textContent = 'Kos/sewa, makan harian, transport, kuota & tagihan.';
+                document.getElementById('sim-wants-title').textContent = 'Wants (Self-Reward & Nongkrong)';
+                document.getElementById('sim-wants-desc').textContent = 'Matcha latte, nonton bioskop, checkout keranjang.';
+                document.getElementById('sim-savings-title').textContent = 'Savings & Masa Depan';
+                document.getElementById('sim-savings-desc').textContent = 'Dana darurat, tabungan impian & simulasi investasi.';
+            } else {
+                btnEn.className = 'px-2 py-0.5 rounded-lg bg-sage-600 text-white font-bold text-[10px] transition-all';
+                btnId.className = 'px-2 py-0.5 rounded-lg text-sage-800 hover:text-sage-900 font-bold text-[10px] transition-all';
+                if (adoptBtn) adoptBtn.innerHTML = '<span>Adopt Levin</span><span>🌰</span>';
+                document.getElementById('hero-wallet-header').textContent = 'YOUR CARDS & WALLETS';
+                document.getElementById('hero-wallet-sub').textContent = 'Tap any card below to switch';
+                document.getElementById('hero-total-label').textContent = 'Combined Balance:';
+                document.getElementById('hero-levin-speech').innerHTML = '“Hey bestie! I’m <span class="text-sage-600 underline decoration-gold-300 decoration-2">Coach Levin</span>. Tap the stacked cards above to switch your accounts effortlessly!”';
+                document.getElementById('sim-needs-title').textContent = 'Needs (Essential Living)';
+                document.getElementById('sim-needs-desc').textContent = 'Rent, daily meals, commute, bills & essentials.';
+                document.getElementById('sim-wants-title').textContent = 'Wants (Guilt-Free Fun)';
+                document.getElementById('sim-wants-desc').textContent = 'Matcha runs, movies, hobbies & wishlist shopping.';
+                document.getElementById('sim-savings-title').textContent = 'Savings & Future Goals';
+                document.getElementById('sim-savings-desc').textContent = 'Emergency fund, dream goals & compound simulation.';
+            }
+
+            updateCurrencyDisplays(false);
+        }
+
+        function setAppCurrency(currCode) {
+            activeCurrency = currCode;
+            const heroSelect = document.getElementById('hero-curr-select');
+            const simSelect = document.getElementById('sim-curr-select');
+            if (heroSelect) heroSelect.value = currCode;
+            if (simSelect) simSelect.value = currCode;
+            updateCurrencyDisplays(true);
+        }
+
+        function updateCurrencyDisplays(resetIncomeToDefault) {
+            const cfg = CURRENCY_CONFIG[activeCurrency];
+
+            renderActiveHeroCard();
+
+            document.getElementById('sim-currency-symbol').textContent = cfg.symbol;
+            document.getElementById('sim-income-label').textContent = activeLang === 'id'
+                ? `Pemasukan Bulanan Kamu (${activeCurrency})`
+                : `Your Monthly Income (${activeCurrency})`;
+
+            if (resetIncomeToDefault) {
+                document.getElementById('income-input').value = cfg.defaultIncome;
+            }
+
+            const presetContainer = document.getElementById('sim-preset-buttons');
+            presetContainer.innerHTML = cfg.presets.map(p => `
+                <button type="button" onclick="setIncomePreset(${p.val})"
+                        class="px-2.5 sm:px-3 py-1.5 rounded-full bg-sage-100 hover:bg-sage-600 text-sage-900 hover:text-white text-xs font-bold transition-colors">
+                    ${p.label}
+                </button>
+            `).join('');
+
+            calculateBudget();
+        }
+
+        function setIncomePreset(val) {
+            document.getElementById('income-input').value = val;
+            calculateBudget();
+        }
+
+        function calculateBudget() {
+            const raw = Number(document.getElementById('income-input').value) || 0;
+            const needs = raw * 0.50;
+            const wants = raw * 0.30;
+            const savings = raw * 0.20;
+            const yearlySavings = savings * 12;
+
+            document.getElementById('res-needs').textContent = formatMoney(needs);
+            document.getElementById('res-wants').textContent = formatMoney(wants);
+            document.getElementById('res-savings').textContent = formatMoney(savings);
+
+            const adviceEl = document.getElementById('levin-advice-text');
+            if (raw <= 0) {
+                adviceEl.textContent = activeLang === 'id'
+                    ? '“Masukin dulu nominal gajimu di atas ya bestie, nanti Coach Levin bantu bagikan porsinya! 🌰”'
+                    : '“Enter your monthly income above bestie, and Coach Levin will split your 50/30/20 budget! 🌰”';
+            } else {
+                adviceEl.innerHTML = activeLang === 'id'
+                    ? `“Mantap! Jatah self-reward-mu <strong>${formatMoney(wants)}</strong> aman dipakai jajan, dan dalam setahun tabunganmu terkumpul <strong>${formatMoney(yearlySavings)}</strong>! 🪙✨”`
+                    : `“Awesome! Your guilt-free fun budget is <strong>${formatMoney(wants)}</strong>/mo, and in 1 year you’ll save <strong>${formatMoney(yearlySavings)}</strong>! 🪙✨”`;
+            }
+        }
+
+        updateCurrencyDisplays(true);
+
+        // =========================================================================
+        // 3. REAL-TIME 2-HOUR COUNTDOWN TIMER (02:00:00 INITIAL / RESET)
+        // =========================================================================
+        (function startTwoHourTimer() {
+            const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+            const STORAGE_KEY = 'levin_pro_cute_2hr_timer_v21';
+            let deadline = localStorage.getItem(STORAGE_KEY);
+
+            if (!deadline || Number(deadline) <= Date.now()) {
+                deadline = Date.now() + TWO_HOURS_MS;
+                localStorage.setItem(STORAGE_KEY, String(deadline));
+            } else {
+                deadline = Number(deadline);
+            }
+
+            function updateClock() {
+                let remaining = deadline - Date.now();
+                if (remaining <= 0) {
+                    deadline = Date.now() + TWO_HOURS_MS;
+                    localStorage.setItem(STORAGE_KEY, String(deadline));
+                    remaining = TWO_HOURS_MS;
+                }
+
+                const h = Math.floor(remaining / (1000 * 60 * 60));
+                const m = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                const str = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                const topEl = document.getElementById('top-countdown');
+                const cardEl = document.getElementById('card-countdown');
+                if (topEl) topEl.textContent = str;
+                if (cardEl) cardEl.textContent = str;
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+
+        // =========================================================================
+        // 4. HORIZONTAL FEATURE CAROUSEL SLIDER
+        // =========================================================================
+        function slideFeatures(dir) {
+            const track = document.getElementById('feature-carousel');
+            track.scrollBy({ left: dir * 355, behavior: 'smooth' });
+        }
+
+        function scrollToFeature(idx) {
+            const track = document.getElementById('feature-carousel');
+            const cards = track.querySelectorAll('.feature-card');
+            if (cards[idx]) {
+                track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            }
+        }
+
+        function updateFeatureIndicator() {
+            const track = document.getElementById('feature-carousel');
+            const cards = track.querySelectorAll('.feature-card');
+            const dots = document.getElementById('feature-dots').children;
+            const counter = document.getElementById('feature-counter');
+
+            let active = 0;
+            let closest = Infinity;
+            cards.forEach((card, i) => {
+                const dist = Math.abs((card.offsetLeft - track.offsetLeft) - track.scrollLeft);
+                if (dist < closest) {
+                    closest = dist;
+                    active = i;
+                }
+            });
+
+            if (counter) counter.textContent = (active + 1) + ' / 7';
+
+            for (let i = 0; i < dots.length; i++) {
+                if (i === active) {
+                    dots[i].className = 'h-2.5 w-8 rounded-full bg-sage-600 transition-all';
+                } else {
+                    dots[i].className = 'h-2.5 w-2.5 rounded-full bg-sage-200 hover:bg-sage-400 transition-all';
+                }
+            }
+        }
+
+        // =========================================================================
+        // 5. HORIZONTAL TESTIMONIAL CAROUSEL SLIDER ('KATA BESTIE')
+        // =========================================================================
+        function slideTestimonials(dir) {
+            const track = document.getElementById('testi-carousel');
+            track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+        }
+
+        function scrollToTesti(idx) {
+            const track = document.getElementById('testi-carousel');
+            const cards = track.querySelectorAll('.testi-card');
+            if (cards[idx]) {
+                track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            }
+        }
+
+        function updateTestiIndicator() {
+            const track = document.getElementById('testi-carousel');
+            const cards = track.querySelectorAll('.testi-card');
+            const dots = document.getElementById('testi-dots').children;
+            const counter = document.getElementById('testi-counter');
+
+            let active = 0;
+            let closest = Infinity;
+            cards.forEach((card, i) => {
+                const dist = Math.abs((card.offsetLeft - track.offsetLeft) - track.scrollLeft);
+                if (dist < closest) {
+                    closest = dist;
+                    active = i;
+                }
+            });
+
+            if (counter) counter.textContent = (active + 1) + ' / ' + cards.length;
+
+            for (let i = 0; i < dots.length; i++) {
+                if (i === active) {
+                    dots[i].className = 'h-2 w-7 rounded-full bg-sage-600 transition-all';
+                } else {
+                    dots[i].className = 'h-2 w-2 rounded-full bg-sage-200 hover:bg-sage-400 transition-all';
+                }
+            }
+        }
+
+        // =========================================================================
+        // 6. COMPACT MINI LIVE PURCHASE TOAST (DELAYED 4.5s SO HERO LOADS CLEAN)
+        // =========================================================================
+        const buyers = [
+            { buyer: 'Nadia • Jakarta', time: 'Baru checkout • 1m lalu 🌰' },
+            { buyer: 'Aisyah • Kuala Lumpur', time: 'Baru checkout • 1m lalu ✨' },
+            { buyer: 'Rachel • Singapore', time: 'Baru checkout • 2m lalu 🌰' },
+            { buyer: 'Rizky • Bandung', time: 'Baru checkout • 3m lalu 🎉' },
+            { buyer: 'Siti • Surabaya', time: 'Baru checkout • 4m lalu 🌰' }
+        ];
+
+        let isToastClosed = false;
+        let currentBuyer = 0;
+
+        function dismissToast() {
+            isToastClosed = true;
+            document.getElementById('live-purchase-toast').classList.add('hidden');
+        }
+
+        function showNextBuyerToast() {
+            if (isToastClosed) return;
+            const toast = document.getElementById('live-purchase-toast');
+            const data = buyers[currentBuyer % buyers.length];
+            currentBuyer++;
+
+            document.getElementById('toast-buyer').textContent = data.buyer;
+            document.getElementById('toast-time').textContent = data.time;
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                if (!isToastClosed) toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        setTimeout(() => {
+            showNextBuyerToast();
+            setInterval(showNextBuyerToast, 9000);
+        }, 4500);
+
+        // =========================================================================
+        // 7. FAQ ACCORDION
+        // =========================================================================
+        function toggleFaq(idx) {
+            const ans = document.getElementById('faq-ans-' + idx);
+            const icon = document.getElementById('faq-icon-' + idx);
+            const wasHidden = ans.classList.contains('hidden');
+
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('faq-ans-' + i).classList.add('hidden');
+                document.getElementById('faq-icon-' + i).classList.remove('rotate-180');
+            }
+
+            if (wasHidden) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
